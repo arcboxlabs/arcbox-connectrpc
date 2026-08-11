@@ -3050,8 +3050,16 @@ where
             let stream_max_err_size =
                 max_message_size.unwrap_or(crate::service::DEFAULT_MAX_MESSAGE_SIZE);
 
-            let body =
-                collect_body_bounded(response.into_body(), stream_max_err_size, deadline).await?;
+            // Reading the error body can itself fail — oversized, deadline
+            // elapsed, transport reset — and that error is as terminal as the
+            // one the body was going to describe. Carry the response headers,
+            // the same way the unary path does. No trailers exist yet here.
+            let body = collect_body_bounded(response.into_body(), stream_max_err_size, deadline)
+                .await
+                .map_err(|mut e| {
+                    e.set_response_headers(response_headers.clone());
+                    e
+                })?;
 
             // Decompress if the server set Content-Encoding. On failure,
             // fall through to the generic HTTP-status error below.
@@ -4028,7 +4036,15 @@ where
             .max_message_size
             .unwrap_or(crate::service::DEFAULT_MAX_MESSAGE_SIZE);
 
-        let body = collect_body_bounded(response.into_body(), max_err_size, deadline).await?;
+        // As in the server-stream path above: a failure reading the error body
+        // is itself terminal, so it carries the response headers rather than
+        // arriving bare. No trailers exist yet here.
+        let body = collect_body_bounded(response.into_body(), max_err_size, deadline)
+            .await
+            .map_err(|mut e| {
+                e.set_response_headers(response_headers.clone());
+                e
+            })?;
 
         // Decompress if the server set Content-Encoding. On failure,
         // fall through to the generic HTTP-status error below.
@@ -4867,9 +4883,15 @@ mod tests {
             .body(full_body(Bytes::new()))
             .unwrap();
 
-        let err = http.send(req).await.expect_err("connect to port 1 must fail");
+        let err = http
+            .send(req)
+            .await
+            .expect_err("connect to port 1 must fail");
         assert!(
-            err.message.as_deref().unwrap().contains("HTTP request failed"),
+            err.message
+                .as_deref()
+                .unwrap()
+                .contains("HTTP request failed"),
             "unexpected message: {err:?}"
         );
         assert!(
@@ -4895,9 +4917,15 @@ mod tests {
             .body(full_body(Bytes::new()))
             .unwrap();
 
-        let err = http.send(req).await.expect_err("connect to port 1 must fail");
+        let err = http
+            .send(req)
+            .await
+            .expect_err("connect to port 1 must fail");
         assert!(
-            err.message.as_deref().unwrap().contains("HTTPS request failed"),
+            err.message
+                .as_deref()
+                .unwrap()
+                .contains("HTTPS request failed"),
             "unexpected message: {err:?}"
         );
         assert!(
@@ -5849,6 +5877,76 @@ mod tests {
         assert_eq!(err.code, ErrorCode::Unknown);
         assert_eq!(err.response_headers().get("x-from-headers").unwrap(), "yes");
         assert_eq!(err.trailers().get("x-from-trailers").unwrap(), "also");
+    }
+
+    /// Builds a response whose body fails on the first poll, so the error-body
+    /// read inside a non-2xx branch fails rather than the branch's own parse.
+    fn erroring_body_response(status: http::StatusCode) -> Response<ChannelBody> {
+        let (tx, rx) = tokio::sync::mpsc::channel(1);
+        tx.try_send(Err(ConnectError::internal("transport reset")))
+            .unwrap();
+        Response::builder()
+            .status(status)
+            .header(http::header::CONTENT_TYPE, "application/json")
+            .header("x-from-headers", "yes")
+            .body(ChannelBody { rx })
+            .unwrap()
+    }
+
+    /// A non-2xx server-stream response whose error body cannot be read is
+    /// still a terminal error, and the response headers are the only context
+    /// the caller has left. The unary path has always attached them here; the
+    /// streaming paths did not, which made the metadata a caller sees depend
+    /// on the shape of the call rather than on what happened.
+    #[tokio::test]
+    async fn server_stream_error_body_read_failure_carries_headers() {
+        use buffa_types::google::protobuf::__buffa::view::StringValueView;
+
+        // let-else, not `expect_err`: `ServerStream` is not `Debug`.
+        let Err(err) = make_server_stream::<_, StringValueView<'static>>(
+            erroring_body_response(http::StatusCode::INTERNAL_SERVER_ERROR),
+            Protocol::Connect,
+            &CompressionRegistry::default(),
+            CodecFormat::Json,
+            None,
+            None,
+        )
+        .await
+        else {
+            panic!("a body that fails to read is an error");
+        };
+
+        assert_eq!(
+            err.response_headers()
+                .get("x-from-headers")
+                .map(|v| v.to_str().unwrap()),
+            Some("yes"),
+            "server-stream error-body read failure dropped the response headers"
+        );
+    }
+
+    /// The client-stream twin of the above.
+    #[tokio::test]
+    async fn client_stream_error_body_read_failure_carries_headers() {
+        use buffa_types::google::protobuf::__buffa::view::StringValueView;
+
+        let config = ClientConfig::new("http://localhost".parse().unwrap());
+        let err = parse_connect_client_stream_response::<_, StringValueView<'static>>(
+            erroring_body_response(http::StatusCode::INTERNAL_SERVER_ERROR),
+            &config,
+            &CallOptions::default(),
+            None,
+        )
+        .await
+        .expect_err("a body that fails to read is an error");
+
+        assert_eq!(
+            err.response_headers()
+                .get("x-from-headers")
+                .map(|v| v.to_str().unwrap()),
+            Some("yes"),
+            "client-stream error-body read failure dropped the response headers"
+        );
     }
 
     /// Same contract for gRPC: an error in HTTP/2 trailers is a failed RPC

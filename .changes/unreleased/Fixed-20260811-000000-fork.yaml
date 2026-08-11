@@ -1,0 +1,17 @@
+kind: Fixed
+body: |-
+  **The streaming error-body read failures carry response headers too.** The
+  non-2xx branches of `make_server_stream` and
+  `parse_connect_client_stream_response` read the server's error body under
+  the message-size cap and the call deadline. When that read itself failed —
+  body over the cap, deadline elapsed mid-read, transport reset — the
+  resulting `ConnectError` reached the caller with no `response_headers()`,
+  even though the identical failure on the unary path had carried them for
+  some time. Whether a caller could read the server's diagnostic headers off
+  a terminal error therefore depended on the shape of the call. Both branches
+  now attach the response headers, which is what upstream #262 promised for
+  every terminal error but delivered on three of its five call sites.
+
+  Fork-local: found by reviewing #262 before absorbing it. Drop this entry if
+  upstream lands an equivalent fix.
+time: 2026-08-11T00:00:00.000000000+08:00
