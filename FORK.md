@@ -43,7 +43,7 @@ that review will not change their shape.
 
 | PR | Why ArcBox needs it |
 | --- | --- |
-| [#238](https://github.com/connectrpc/connect-rust/pull/238) | Post-deadline transport failures were classified `internal`, not `deadline_exceeded`. The SDK maps `DeadlineExceeded → ErrorKind::Timeout`, so a real user timeout surfaced as a generic error. |
+| [#238](https://github.com/connectrpc/connect-rust/pull/238) | **Dormant today — kept knowingly.** It reclassifies post-deadline transport failures as `deadline_exceeded`, which would matter to the SDK's `DeadlineExceeded → ErrorKind::Timeout` mapping. But nothing in ArcBox sets `CallOptions.timeout`, and `client_deadline()` derives from that alone, so the deadline is always `None` and the classification never changes. Taken because it is inert and because #262's merge is built on the body-read helper it introduces; it does not meet the "named symptom" bar on its own. Its one live effect is the message wording, handled in `arcbox-cli`. |
 | [#262](https://github.com/connectrpc/connect-rust/pull/262) | Terminal errors dropped response metadata. The SDK's typed errors (`code()`, `suggestion()`) are decoded from those details, so they silently degraded. |
 | [#240](https://github.com/connectrpc/connect-rust/pull/240) | Client transport failures discarded their `source()` chain, costing diagnostics the SDK cannot reconstruct. |
 | [#259](https://github.com/connectrpc/connect-rust/pull/259) | A descriptor set missing an import generated references to nonexistent types. ArcBox feeds `connectrpc-build` a descriptor set it builds itself; this turns a silent miscompile into an error. |
@@ -58,6 +58,28 @@ sites against an API that has not survived review would mean migrating twice.
 `collect_body_bounded` call sites, one adding a deadline argument, the other
 attaching metadata. Resolved by taking both — see that commit. Upstream will
 face the same merge.
+
+### What our review changed
+
+Reviewing the four before absorbing them (the two agents in `.claude/agents/`,
+as `CLAUDE.md` prescribes) turned up two defects. Both are fixed; neither was
+caused by the cherry-picking.
+
+- **#262 delivers its headline on three of five call sites.** The non-2xx
+  branches of `make_server_stream` and `parse_connect_client_stream_response`
+  dropped the response headers when reading the error body failed. Fixed here,
+  with tests confirmed to fail without the fix. Carried as a fork-local patch —
+  drop it if upstream lands an equivalent.
+- **#238 renames an error message ArcBox pattern-matches on.** `abctl machine
+  exec` identifies a dropped connection by `message.starts_with("error reading
+  response body:")`, which this renames to "failed to read response body".
+  Nothing would have failed: the CLI would have silently stopped reporting lost
+  connections, and its regression test hand-builds the old string so it stays
+  green. Fixed in ArcBox, not here — matching both spellings.
+
+The hand-merge of #238 and #262 was reviewed specifically and found correct:
+`with_response_metadata` only writes the `response_headers`/`trailers` fields
+and never touches `code`, so a `deadline_exceeded` classification survives it.
 
 ### Known upstream flake
 
