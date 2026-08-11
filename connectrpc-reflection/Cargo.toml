@@ -6,7 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 readme = "../README.md"
-description = "gRPC server reflection service for connectrpc (wire-compatible with grpc.reflection.v1 and v1alpha)"
+description = "ArcBox-internal fork of connectrpc-reflection — use `connectrpc-reflection` instead. gRPC server reflection, wire-compatible with grpc.reflection.v1 and v1alpha."
 keywords = ["connectrpc", "grpc", "reflection", "rpc"]
 categories = ["network-programming", "web-programming::http-server"]
 

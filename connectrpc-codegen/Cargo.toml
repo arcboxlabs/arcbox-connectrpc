@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Library for generating ConnectRPC Rust service bindings from proto descriptors"
+description = "ArcBox-internal fork of connectrpc-codegen — use `connectrpc-codegen` instead. Generates ConnectRPC Rust service bindings from proto descriptors."
 keywords = ["connectrpc", "grpc", "protobuf", "codegen"]
 categories = ["development-tools::build-utils"]
 

@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Build-time integration for connectrpc (use in build.rs)"
+description = "ArcBox-internal fork of connectrpc-build — use `connectrpc-build` instead. Build-time integration for connectrpc (use in build.rs)."
 keywords = ["connectrpc", "grpc", "protobuf", "build", "codegen"]
 categories = ["development-tools::build-utils"]
 

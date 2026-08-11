@@ -1,3 +1,23 @@
+> [!CAUTION]
+> **Internal fork. Not for outside use.**
+>
+> This is an ArcBox-internal fork of
+> [connectrpc/connect-rust](https://github.com/connectrpc/connect-rust), published
+> to crates.io only so ArcBox's own crates can be published at all. It tracks
+> upstream aggressively — it rebases onto upstream `main` and carries
+> cherry-picked pull requests that upstream has **not yet released**, so its
+> behaviour can change between any two versions with no deprecation and no
+> migration notes. It is versioned for ArcBox's convenience, not yours.
+>
+> **If you are not ArcBox, depend on
+> [`connectrpc`](https://crates.io/crates/connectrpc) instead.** Report library
+> bugs [upstream](https://github.com/connectrpc/connect-rust/issues) — issues
+> here are about ArcBox's packaging only, and pull requests improving the library
+> belong upstream, not in this repository.
+>
+> This fork is temporary and is meant to be deleted; see [FORK.md](FORK.md) for
+> why it exists and what ends it.
+
 # arcbox-connectrpc
 
 [![crates.io](https://img.shields.io/crates/v/arcbox-connectrpc.svg)](https://crates.io/crates/arcbox-connectrpc)
@@ -6,17 +26,12 @@
 [![MSRV](https://img.shields.io/crates/msrv/arcbox-connectrpc)](Cargo.toml)
 [![License](https://img.shields.io/crates/l/arcbox-connectrpc)](LICENSE)
 
-> **This is a packaging fork of [connectrpc/connect-rust](https://github.com/connectrpc/connect-rust),
-> and it is meant to be deleted.** It carries no functional change — only renamed
-> package names — and exists solely because the buffa 0.9 support ArcBox needs is
-> on upstream `main` but not yet in a published release. Use upstream unless you
-> are ArcBox. See [FORK.md](FORK.md) for the reasoning and the exit plan; report
-> library bugs [upstream](https://github.com/connectrpc/connect-rust/issues).
->
-> Depend on it aliased, so no source file has to know:
-> ```toml
-> connectrpc = { package = "arcbox-connectrpc", version = "0.8.1" }
-> ```
+ArcBox consumes this aliased back to the upstream name, so no source file has to
+know it is not upstream:
+
+```toml
+connectrpc = { package = "arcbox-connectrpc", version = "0.8.1" }
+```
 
 A [Tower](https://docs.rs/tower/latest/tower/)-based Rust implementation of [ConnectRPC](https://connectrpc.com/), serving Connect, gRPC, and gRPC-Web clients over HTTP with binary or JSON protobuf messages.
 

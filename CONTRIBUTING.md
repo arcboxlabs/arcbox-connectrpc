@@ -1,8 +1,29 @@
-# Contributing to connect-rust
+# Contributing
+
+> [!IMPORTANT]
+> **Do not send library changes here.** This repository is an ArcBox-internal
+> fork (see [FORK.md](FORK.md)); anything that improves connect-rust belongs in
+> [connectrpc/connect-rust](https://github.com/connectrpc/connect-rust), where
+> the community reviews it and everyone gets it. A change merged only here is one
+> we carry forever and upstream users never receive.
+>
+> Because this repository is a GitHub fork of connect-rust, opening a pull
+> request from a branch pushed here defaults its base to **upstream** — a real
+> way to send unfinished internal work to another project by accident.
+> Contribute from a separate fork instead; see
+> [Feeding work back upstream](FORK.md#feeding-work-back-upstream).
+>
+> What does belong here: ArcBox's packaging delta, the rebase onto upstream, and
+> which upstream pull requests we carry ahead of their release.
+
+The rest of this file is upstream's contributor guide, kept because the local
+workflow — `task`, the changie fragments, the review agents in
+[CLAUDE.md](CLAUDE.md) — still applies both to the packaging delta and to
+preparing a change destined for upstream.
 
 See [`docs/guide.md`](docs/guide.md) for the user-facing handler/client API
-and the [README](README.md) for the workspace layout. The current project
-maintainers are listed in [MAINTAINERS.md](MAINTAINERS.md).
+and the [README](README.md) for the workspace layout. Upstream's maintainers are
+listed in [MAINTAINERS.md](MAINTAINERS.md).
 
 ## Developer Certificate of Origin
 

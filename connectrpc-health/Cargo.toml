@@ -6,7 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 readme = "../README.md"
-description = "gRPC health-checking service for connectrpc (wire-compatible with grpc_health_v1)"
+description = "ArcBox-internal fork of connectrpc-health — use `connectrpc-health` instead. gRPC health-checking, wire-compatible with grpc_health_v1."
 keywords = ["connectrpc", "grpc", "health", "rpc"]
 categories = ["network-programming", "web-programming::http-server"]
 
