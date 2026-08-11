@@ -1,6 +1,6 @@
 [package]
 name = "arcbox-connectrpc-build"
-version = "0.8.0"
+version = "0.9.0-arcbox.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -15,7 +15,7 @@ categories = ["development-tools::build-utils"]
 name = "connectrpc_build"
 
 [dependencies]
-connectrpc-codegen = { package = "arcbox-connectrpc-codegen", path = "../connectrpc-codegen", version = "0.8" }
+connectrpc-codegen = { package = "arcbox-connectrpc-codegen", path = "../connectrpc-codegen", version = "0.9.0-arcbox.1" }
 buffa = { workspace = true }
 buffa-codegen = { workspace = true }
 tempfile = { workspace = true }
