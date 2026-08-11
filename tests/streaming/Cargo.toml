@@ -7,7 +7,7 @@ license.workspace = true
 publish = false
 
 [dependencies]
-connectrpc = { path = "../../connectrpc", features = ["server", "axum", "client", "tls"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../../connectrpc", features = ["server", "axum", "client", "tls"] }
 buffa = { workspace = true }
 buffa-types = { workspace = true }
 serde = { workspace = true }
@@ -22,7 +22,7 @@ futures = { workspace = true }
 axum = { workspace = true, features = ["tokio", "http1"] }
 
 [build-dependencies]
-connectrpc-build = { path = "../../connectrpc-build" }
+connectrpc-build = { package = "arcbox-connectrpc-build", path = "../../connectrpc-build" }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["full", "test-util"] }

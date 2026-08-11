@@ -1,5 +1,5 @@
 [package]
-name = "connectrpc-reflection"
+name = "arcbox-connectrpc-reflection"
 version = "0.8.0"
 edition.workspace = true
 rust-version.workspace = true
@@ -14,6 +14,11 @@ categories = ["network-programming", "web-programming::http-server"]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
+# Package renamed for crates.io; the lib target keeps its upstream name so
+# every `use connectrpc_reflection::…` — doc examples, examples/, consumers — still resolves.
+[lib]
+name = "connectrpc_reflection"
+
 [features]
 default = ["client"]
 # Pulls in `connectrpc/client` and exposes the generated
@@ -24,7 +29,7 @@ default = ["client"]
 client = ["connectrpc/client"]
 
 [dependencies]
-connectrpc = { path = "../connectrpc", version = "0.8", features = ["server"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../connectrpc", version = "0.8", features = ["server"] }
 
 # Protobuf + serde (pulled in by the generated module paths)
 buffa = { workspace = true }
@@ -38,7 +43,7 @@ http-body = { workspace = true }
 futures = { workspace = true }
 
 [dev-dependencies]
-connectrpc = { path = "../connectrpc", features = ["axum", "client", "server"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../connectrpc", features = ["axum", "client", "server"] }
 tokio = { workspace = true, features = ["full"] }
 axum = { workspace = true, features = ["tokio", "http1"] }
 

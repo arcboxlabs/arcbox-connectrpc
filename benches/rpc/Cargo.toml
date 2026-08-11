@@ -7,7 +7,7 @@ license.workspace = true
 publish = false
 
 [dependencies]
-connectrpc = { path = "../../connectrpc", features = ["server", "client"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../../connectrpc", features = ["server", "client"] }
 buffa = { workspace = true }
 buffa-types = { workspace = true }
 serde = { workspace = true }

@@ -1,5 +1,5 @@
 [package]
-name = "connectrpc"
+name = "arcbox-connectrpc"
 version = "0.8.1"
 edition.workspace = true
 rust-version.workspace = true
@@ -13,6 +13,11 @@ readme = "../README.md"
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
+
+# Package renamed for crates.io; the lib target keeps its upstream name so
+# every `use connectrpc::…` — doc examples, examples/, consumers — still resolves.
+[lib]
+name = "connectrpc"
 
 [dependencies]
 # Core HTTP types (framework-agnostic)

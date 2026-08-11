@@ -15,7 +15,7 @@ name = "streaming-tour-client"
 path = "src/client.rs"
 
 [dependencies]
-connectrpc = { path = "../../connectrpc", features = ["axum", "client", "server"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../../connectrpc", features = ["axum", "client", "server"] }
 
 # Protobuf
 buffa = { workspace = true }
@@ -37,7 +37,7 @@ futures = { workspace = true }
 axum = { workspace = true, features = ["tokio", "http1"] }
 
 [build-dependencies]
-connectrpc-build = { path = "../../connectrpc-build" }
+connectrpc-build = { package = "arcbox-connectrpc-build", path = "../../connectrpc-build" }
 
 [lints]
 workspace = true

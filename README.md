@@ -1,11 +1,22 @@
-# connectrpc
+# arcbox-connectrpc
 
-[![crates.io](https://img.shields.io/crates/v/connectrpc.svg)](https://crates.io/crates/connectrpc)
-[![docs.rs](https://img.shields.io/docsrs/connectrpc)](https://docs.rs/connectrpc)
-[![CI](https://github.com/connectrpc/connect-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/connectrpc/connect-rust/actions/workflows/ci.yml)
-[![MSRV](https://img.shields.io/crates/msrv/connectrpc)](Cargo.toml)
-[![deps.rs](https://deps.rs/repo/github/connectrpc/connect-rust/status.svg)](https://deps.rs/repo/github/connectrpc/connect-rust)
-[![License](https://img.shields.io/crates/l/connectrpc)](LICENSE)
+[![crates.io](https://img.shields.io/crates/v/arcbox-connectrpc.svg)](https://crates.io/crates/arcbox-connectrpc)
+[![docs.rs](https://img.shields.io/docsrs/arcbox-connectrpc)](https://docs.rs/arcbox-connectrpc)
+[![CI](https://github.com/arcboxlabs/arcbox-connectrpc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arcboxlabs/arcbox-connectrpc/actions/workflows/ci.yml)
+[![MSRV](https://img.shields.io/crates/msrv/arcbox-connectrpc)](Cargo.toml)
+[![License](https://img.shields.io/crates/l/arcbox-connectrpc)](LICENSE)
+
+> **This is a packaging fork of [connectrpc/connect-rust](https://github.com/connectrpc/connect-rust),
+> and it is meant to be deleted.** It carries no functional change — only renamed
+> package names — and exists solely because the buffa 0.9 support ArcBox needs is
+> on upstream `main` but not yet in a published release. Use upstream unless you
+> are ArcBox. See [FORK.md](FORK.md) for the reasoning and the exit plan; report
+> library bugs [upstream](https://github.com/connectrpc/connect-rust/issues).
+>
+> Depend on it aliased, so no source file has to know:
+> ```toml
+> connectrpc = { package = "arcbox-connectrpc", version = "0.8.1" }
+> ```
 
 A [Tower](https://docs.rs/tower/latest/tower/)-based Rust implementation of [ConnectRPC](https://connectrpc.com/), serving Connect, gRPC, and gRPC-Web clients over HTTP with binary or JSON protobuf messages.
 

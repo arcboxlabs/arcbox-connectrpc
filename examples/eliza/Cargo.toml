@@ -15,7 +15,7 @@ name = "eliza-client"
 path = "src/client.rs"
 
 [dependencies]
-connectrpc = { path = "../../connectrpc", features = ["axum", "client", "server"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../../connectrpc", features = ["axum", "client", "server"] }
 
 # Protobuf
 buffa = { workspace = true }

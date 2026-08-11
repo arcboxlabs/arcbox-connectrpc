@@ -15,7 +15,7 @@ name = "mtls-identity"
 path = "src/main.rs"
 
 [dependencies]
-connectrpc = { path = "../../connectrpc", features = ["axum", "client", "client-tls", "server-tls"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../../connectrpc", features = ["axum", "client", "client-tls", "server-tls"] }
 
 # Protobuf
 buffa = { workspace = true }
@@ -44,7 +44,7 @@ rustls-pki-types = { workspace = true }
 x509-parser = "0.18"
 
 [build-dependencies]
-connectrpc-build = { path = "../../connectrpc-build" }
+connectrpc-build = { package = "arcbox-connectrpc-build", path = "../../connectrpc-build" }
 
 [lints]
 workspace = true

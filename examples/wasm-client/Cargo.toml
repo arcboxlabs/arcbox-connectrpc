@@ -10,7 +10,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-connectrpc = { path = "../../connectrpc", default-features = false, features = ["gzip"] }
+connectrpc = { package = "arcbox-connectrpc", path = "../../connectrpc", default-features = false, features = ["gzip"] }
 
 # Protobuf
 buffa = { workspace = true }
@@ -46,7 +46,7 @@ send_wrapper = { version = "0.6", features = ["futures"] }
 wasm-bindgen-test = "0.3"
 
 [build-dependencies]
-connectrpc-build = { path = "../../connectrpc-build" }
+connectrpc-build = { package = "arcbox-connectrpc-build", path = "../../connectrpc-build" }
 
 [lints]
 workspace = true

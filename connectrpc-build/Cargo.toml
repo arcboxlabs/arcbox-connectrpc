@@ -1,5 +1,5 @@
 [package]
-name = "connectrpc-build"
+name = "arcbox-connectrpc-build"
 version = "0.8.0"
 edition.workspace = true
 rust-version.workspace = true
@@ -9,8 +9,13 @@ description = "Build-time integration for connectrpc (use in build.rs)"
 keywords = ["connectrpc", "grpc", "protobuf", "build", "codegen"]
 categories = ["development-tools::build-utils"]
 
+# Package renamed for crates.io; the lib target keeps its upstream name so
+# every `use connectrpc_build::…` — doc examples, examples/, consumers — still resolves.
+[lib]
+name = "connectrpc_build"
+
 [dependencies]
-connectrpc-codegen = { path = "../connectrpc-codegen", version = "0.8" }
+connectrpc-codegen = { package = "arcbox-connectrpc-codegen", path = "../connectrpc-codegen", version = "0.8" }
 buffa = { workspace = true }
 buffa-codegen = { workspace = true }
 tempfile = { workspace = true }

@@ -1,5 +1,5 @@
 [package]
-name = "connectrpc-codegen"
+name = "arcbox-connectrpc-codegen"
 version = "0.8.0"
 edition.workspace = true
 rust-version.workspace = true
@@ -8,6 +8,12 @@ repository.workspace = true
 description = "Library for generating ConnectRPC Rust service bindings from proto descriptors"
 keywords = ["connectrpc", "grpc", "protobuf", "codegen"]
 categories = ["development-tools::build-utils"]
+
+# Package renamed for crates.io; the lib target keeps its upstream name so
+# every `use connectrpc_codegen::…` — doc examples, this package's own binary,
+# consumers — still resolves.
+[lib]
+name = "connectrpc_codegen"
 
 [[bin]]
 name = "protoc-gen-connect-rust"
